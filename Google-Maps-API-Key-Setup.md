@@ -11,9 +11,9 @@ The API key is not included in the repository for security reasons. Each develop
 1. Go to Google Cloud Console --> https://console.cloud.google.com/
 2. Create a new project, or use an existing one 
 3. Make sure billing is enabled for the project --> https://console.cloud.google.com/billing
-4. Go to marketplace and enable **Google maps SDK** for the new project --> https://console.cloud.google.com/marketplace
-5. Enable google maps in cloud console
-   - Specify "Android apps" and generate a SHA1
+4. Enable **Maps SDK for Android** for the project --> https://console.cloud.google.com/marketplace
+
+You can enable it by going to the Google Cloud Marketplace or API Library and searching for **Maps SDK for Android**.
 
 ---
 
@@ -40,3 +40,40 @@ In Google Cloud Console:
 
 ```text
 com.matildaerenius.bookmap
+```
+
+4. Add your SHA-1 certificate fingerprint
+5. Under **API restrictions**, restict the key to "Maps SDK for Android"
+6. Save the changes 
+
+---
+
+## 4. Get your SHA-1 fingersprint
+You can get your debug SHA-1 fingerprint by running:
+
+```text
+./gradlew signingReport
+```
+Look for the debug variant and copy the value next to SHA1
+
+Example: 
+```bash
+Variant: debug
+SHA1: 12:34:56:AB:CD.....
+```
+Use this SHA-1 value when adding the Android app restriction in Google Cloud Console
+
+---
+
+5. Add the API key locally
+In the root of the project, open or create the file:
+```text
+local.properties
+```
+Add the following line:
+```text
+MAPS_API_KEY=your_google_maps_api_key_here
+```
+Replace ''your_google_maps_api_key_here'' with your real API key.
+
+**Do not commmit this file to GitHub**
